@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>福岡 8 天 7 夜親子自駕之旅</title>
+    <style>
+        :root {
+            --primary-color: #3A6B56;
+            --secondary-color: #E8F1ED;
+            --accent-color: #E07A5F;
+            --bg-color: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text-color: #2B2D42;
+            --text-light: #6C757D;
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding-bottom: 70px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Timeline / Daily Schedule */
+        .day-header {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            margin: 15px 0 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .time-text {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-color);
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .map-btn {
+            display: inline-block;
+            background-color: #4285F4;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        /* Hotel & Info styles */
+        .info-box {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Accordion Checklist */
+        .progress-container {
+            background: #E9ECEF;
+            border-radius: 10px;
+            height: 12px;
+            width: 100%;
+            margin: 15px 0 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: var(--primary-color);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: -15px;
+            margin-bottom: 15px;
+        }
+
+        .accordion-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: 0.4s;
+            border-radius: var(--border-radius);
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-btn:after {
+            content: '\02795';
+            font-size: 10px;
+        }
+
+        .accordion-btn.active:after {
+            content: "\2796";
+        }
+
+        .accordion-panel {
+            padding: 10px 15px;
+            background-color: white;
+            display: none;
+            overflow: hidden;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #F1F1F1;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-color);
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            border: none;
+            background: none;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🇯🇵 福岡 8 天 7 夜親子自駕</h1>
+    <p>2026/09/04 - 09/11 (3大1小)</p>
+</header>
+
+<div class="container">
+    <!-- 每日行程 Tab -->
+    <div id="itinerary" class="tab-content active">
+        <div class="day-header">Day 1 - 9/4 (週四) 抵達福岡</div>
+        <div class="card">
+            <div class="time-text">16:30 - 18:00</div>
+            <div class="card-title">CI128 班機抵達 & 前往飯店</div>
+            <div class="card-desc">抵達福岡機場，辦理入境後搭乘計程車直達飯店（車程約15分鐘，車資約2000日圓）。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Montan+Hakata" target="_blank">📍 博多蒙坦飯店地圖</a>
+        </div>
+        <div class="card">
+            <div class="time-text">19:00 - 20:30</div>
+            <div class="card-title">晚餐：博多一雙 拉麵總店</div>
+            <div class="card-desc">享用濃郁在地博多豚骨拉麵。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Hakata+Issou+Main+Shop" target="_blank">📍 博多一雙地圖</a>
+        </div>
+
+        <div class="day-header">Day 2 - 9/5 (週五) 自駕前往豪斯登堡</div>
+        <div class="card">
+            <div class="time-text">08:30 - 11:30</div>
+            <div class="card-title">飯店取車 ➔ 豪斯登堡</div>
+            <div class="card-desc">於飯店完成取車程序，走西九州自動車道前往豪斯登堡（車程約1.5-2小時）。</div>
+        </div>
+        <div class="card">
+            <div class="time-text">12:30 - 20:30</div>
+            <div class="card-title">豪斯登堡全日遊</div>
+            <div class="card-desc">歐式街道散步、米飛兔主題區（親子推薦）、欣賞晚間光之王國燈光秀。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Huis+Ten+Bosch" target="_blank">📍 豪斯登堡地圖</a>
+        </div>
+
+        <div class="day-header">Day 3 - 9/6 (週六) 由布院 & 金鱗湖 ➔ 別府</div>
+        <div class="card">
+            <div class="time-text">09:00 - 15:30</div>
+            <div class="card-title">前往由布院 / 金鱗湖散策</div>
+            <div class="card-desc">漫步湯之坪街道、童話村，午餐品嚐心由布院釜飯或在地小吃。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Kinrin+Lake" target="_blank">📍 金鱗湖地圖</a>
+        </div>
+        <div class="card">
+            <div class="time-text">16:15 - 20:00</div>
+            <div class="card-title">入住 AMANEK 飯店 & 別府地熱蒸</div>
+            <div class="card-desc">換浴衣體驗飯店溫泉，晚餐體驗別府地熱蒸工房 DIY 料理。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=AMANEK+BEPPU+YULA-re" target="_blank">📍 AMANEK BEPPU地圖</a>
+        </div>
+
+        <div class="day-header">Day 4 - 9/7 (週日) 三麗鷗樂園 ➔ 水族館</div>
+        <div class="card">
+            <div class="time-text">09:30 - 13:00</div>
+            <div class="card-title">三麗鷗和諧樂園 (Harmonyland)</div>
+            <div class="card-desc">觀賞明星大遊行、遊樂設施與 Hello Kitty 合照。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Harmonyland" target="_blank">📍 三麗鷗樂園地圖</a>
+        </div>
+        <div class="card">
+            <div class="time-text">13:30 - 17:00</div>
+            <div class="card-title">大分海洋宮殿水族館「海之卵」</div>
+            <div class="card-desc">觀賞海豚/海象表演、觸摸池體驗，專為兒童設計的室內遊樂區。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Umitamago" target="_blank">📍 海之卵水族館地圖</a>
+        </div>
+
+        <div class="day-header">Day 5 - 9/8 (週一) 自然動物園 ➔ 海地獄</div>
+        <div class="card">
+            <div class="time-text">07:30 - 12:30</div>
+            <div class="card-title">九州自然動物園 (African Safari)</div>
+            <div class="card-desc">07:30 抵達現場卡位搶排叢林巴士票（餵食獅子大象），體驗自駕遊園。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=African+Safari+Oita" target="_blank">📍 九州自然動物園地圖</a>
+        </div>
+        <div class="card">
+            <div class="time-text">13:00 - 18:00</div>
+            <div class="card-title">海地獄 ➔ 別府塔 ➔ REX 飯店</div>
+            <div class="card-desc">參觀湛藍海地獄，登別府塔賞夜景，晚間入住海景 REX 溫泉飯店。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Umi+Jigoku" target="_blank">📍 海地獄地圖</a>
+        </div>
+
+        <div class="day-header">Day 6 - 9/9 (週二) 太宰府 ➔ LaLaport（還車）</div>
+        <div class="card">
+            <div class="time-text">11:00 - 13:30</div>
+            <div class="card-title">太宰府天滿宮</div>
+            <div class="card-desc">參道散策、隈研吾星巴克拍照、品嚐現烤梅枝餅與暖暮拉麵。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Dazaifu+Tenmangu" target="_blank">📍 太宰府天滿宮地圖</a>
+        </div>
+        <div class="card">
+            <div class="time-text">14:00 - 18:30</div>
+            <div class="card-title">LaLaport 福岡 ➔ 還車</div>
+            <div class="card-desc">看 1:1 實體鋼彈，逛街後回市區飯店 Check-in 並辦理還車。晚餐享用博多水瀧鍋。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Mitsui+Shopping+Park+LaLaport+FUKUOKA" target="_blank">📍 LaLaport 福岡地圖</a>
+        </div>
+
+        <div class="day-header">Day 7 - 9/10 (週三) 麵包超人 ➔ 天神購物</div>
+        <div class="card">
+            <div class="time-text">10:00 - 13:30</div>
+            <div class="card-title">福岡麵包超人兒童博物館</div>
+            <div class="card-desc">室內恆溫專為幼兒設計的遊樂區、現場表演與主題餐點。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Fukuoka+Anpanman+Children's+Museum" target="_blank">📍 麵包超人博物館地圖</a>
+        </div>
+        <div class="card">
+            <div class="time-text">14:00 - 20:30</div>
+            <div class="card-title">天神商圈 & 天神地下街購物</div>
+            <div class="card-desc">逛岩田屋、PARCO（含 Sanrio/吉伊卡哇專賣店），晚餐享用博多一口餃子。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Tenjin+Underground+Shopping+Center" target="_blank">📍 天神地下街地圖</a>
+        </div>
+
+        <div class="day-header">Day 8 - 9/11 (週四) 博多運河城 ➔ 機場返台</div>
+        <div class="card">
+            <div class="time-text">10:00 - 14:00</div>
+            <div class="card-title">博多運河城逛街</div>
+            <div class="card-desc">欣賞水舞秀、最後採買與拉麵競技場享用午餐。</div>
+            <a class="map-btn" href="https://maps.google.com/?q=Canal+City+Hakata" target="_blank">📍 博多運河城地圖</a>
+        </div>
+        <div class="card">
+            <div class="time-text">16:00 - 19:10</div>
+            <div class="card-title">取行李前往機場 ➔ 搭乘 CI129 返台</div>
+            <div class="card-desc">搭乘計程車直達福岡機場國際航廈，搭乘 19:10 華航 CI129 班機返台。</div>
+        </div>
+    </div>
+
+    <!-- 住宿 Tab -->
+    <div id="hotels" class="tab-content">
+        <h2 style="margin-bottom: 15px;">🏨 飯店住宿清單</h2>
+        <div class="info-box">
+            <h3>D1: 博多蒙坦飯店 (Montan Hakata)</h3>
+            <p>📍 福岡県福岡市博多区博多駅南2-2-11</p>
+            <a class="map-btn" href="https://maps.google.com/?q=Montan+Hakata" target="_blank">開啟地圖導航</a>
+        </div>
+        <div class="info-box">
+            <h3>D2: 豪斯登堡 JR 站前飯店</h3>
+            <p>📍 長崎県佐世保市ハウステンボス町6-5</p>
+            <a class="map-btn" href="https://maps.google.com/?q=Hotel+Okura+JR+Huis+Ten+Bosch" target="_blank">開啟地圖導航</a>
+        </div>
+        <div class="info-box">
+            <h3>D3: AMANEK BEPPU YULA-re</h3>
+            <p>📍 大分県別府市駅前本町6-35</p>
+            <a class="map-btn" href="https://maps.google.com/?q=AMANEK+BEPPU+YULA-re" target="_blank">開啟地圖導航</a>
+        </div>
+        <div class="info-box">
+            <h3>D4: mure BEPPU</h3>
+            <p>📍 大分県別府市北浜1-15-15</p>
+            <a class="map-btn" href="https://maps.google.com/?q=mure+BEPPU" target="_blank">開啟地圖導航</a>
+        </div>
+        <div class="info-box">
+            <h3>D5: REX Hotel Beppu</h3>
+            <p>📍 大分県別府市若草町13-21</p>
+            <a class="map-btn" href="https://maps.google.com/?q=REX+Hotel+Beppu" target="_blank">開啟地圖導航</a>
+        </div>
+        <div class="info-box">
+            <h3>D6-D7: TOUSUMI HOTEL Fukuoka</h3>
+            <p>📍 福岡市區飯店</p>
+            <a class="map-btn" href="https://maps.google.com/?q=TOUSUMI+HOTEL+Fukuoka" target="_blank">開啟地圖導航</a>
+        </div>
+    </div>
+
+    <!-- 行李清單 Tab -->
+    <div id="packing" class="tab-content">
+        <h2 style="margin-bottom: 10px;">🎒 整理行李清單</h2>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">完成度 0%</div>
+
+        <button class="accordion-btn">1. 證件與金融相關</button>
+        <div class="accordion-panel">
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">護照（效期6個月以上）</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">台灣駕照正本 + 日文譯本正本</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">信用卡（建議帶2-3張不同發卡機構）</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">日圓現金（備妥約10-15萬日圓）</div>
+        </div>
+
+        <button class="accordion-btn">2. 駕駛與租車必備</button>
+        <div class="accordion-panel">
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">租車預約確認單</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">ETC 卡預約確認</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">車用手機支架</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">車充轉接頭與充電線</div>
+        </div>
+
+        <button class="accordion-btn">3. 育兒必備用品（3歲幼童）</button>
+        <div class="accordion-panel">
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">輕便可折疊嬰兒推車</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">幼兒常用藥物（退燒/腸胃/防蚊/貼布）</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">幼兒水壺與餐具</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">車上備用衣物（2套）</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">安撫小玩具與長途車程零食</div>
+        </div>
+
+        <button class="accordion-btn">4. 網路與實用 App</button>
+        <div class="accordion-panel">
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">日本 eSIM / WiFi 分享器</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">手機下載 Google Maps</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">開通 PayPay / Suica 綁定</div>
+        </div>
+
+        <button class="accordion-btn">5. 個人衣物及盥洗用品</button>
+        <div class="accordion-panel">
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">換洗衣物（8天份或帶4天份洗衣服）</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">睡衣 / 室內薄外套</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">個人盥洗用品（牙刷/保養品/刮鬍刀）</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">溫泉用小毛巾 / 泳衣（如有需要）</div>
+            <div class="checklist-item"><input type="checkbox" onchange="updateProgress()">好穿走長路靴子/球鞋</div>
+        </div>
+    </div>
+</div>
+
+<!-- 底部導航 -->
+<nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('itinerary', this)">
+        <span class="nav-icon">📅</span>行程
+    </button>
+    <button class="nav-item" onclick="switchTab('hotels', this)">
+        <span class="nav-icon">🏨</span>住宿
+    </button>
+    <button class="nav-item" onclick="switchTab('packing', this)">
+        <span class="nav-icon">🎒</span>行李
+    </button>
+</nav>
+
+<script>
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    // Accordion setup
+    var acc = document.getElementsByClassName("accordion-btn");
+    for (var i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var panel = this.nextElementSibling;
+            if (panel.style.display === "block") {
+                panel.style.display = "none";
+            } else {
+                panel.style.display = "block";
+            }
+        });
+    }
+
+    // Progress Bar calculation
+    function updateProgress() {
+        const checkboxes = document.querySelectorAll('#packing input[type="checkbox"]');
+        const checkedCount = document.querySelectorAll('#packing input[type="checkbox"]:checked').length;
+        const total = checkboxes.length;
+        const percentage = Math.round((checkedCount / total) * 100);
+        
+        document.getElementById('progressBar').style.width = percentage + '%';
+        document.getElementById('progressText').innerText = `完成度 ${percentage}% (${checkedCount}/${total})`;
+    }
+</script>
+
+</body>
+</html>
